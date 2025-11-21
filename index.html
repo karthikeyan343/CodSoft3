@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Calculator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="calculator" role="application" aria-label="Calculator">
+    <div class="header">
+      <div class="brand">Calc<span class="accent">+</span></div>
+      <div class="small">Simple • Responsive</div>
+    </div>
+
+    <section class="screen" aria-live="polite">
+      <div id="expr" class="expr">0</div>
+      <div id="result" class="result"></div>
+    </section>
+
+    <section class="keys">
+      <button class="key func" data-action="all-clear">AC</button>
+      <button class="key func" data-action="clear">C</button> <!-- NEW clear button -->
+      <button class="key func" data-action="plus-minus">+/-</button>
+      <button class="key func" data-action="percent">%</button>
+
+      <button class="key op" data-value="/">÷</button>
+      <button class="key" data-value="7">7</button>
+      <button class="key" data-value="8">8</button>
+      <button class="key" data-value="9">9</button>
+
+      <button class="key op" data-value="*">×</button>
+      <button class="key" data-value="4">4</button>
+      <button class="key" data-value="5">5</button>
+      <button class="key" data-value="6">6</button>
+
+      <button class="key op" data-value="-">−</button>
+      <button class="key" data-value="1">1</button>
+      <button class="key" data-value="2">2</button>
+      <button class="key" data-value="3">3</button>
+
+      <button class="key op" data-value="+">+</button>
+      <button class="key" data-value="0" style="grid-column:span 2">0</button>
+      <button class="key" data-value=".">.</button>
+      <button class="key equal" data-action="equals">=</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

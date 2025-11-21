@@ -1,0 +1,93 @@
+:root{
+  --bg:#0f1724;
+  --panel:#0b1220;
+  --accent:#06b6d4;
+  --muted:#a6b0bf;
+  --glass: rgba(255,255,255,0.03);
+  font-family: Inter, sans-serif;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;display:grid;place-items:center;padding:28px;
+  background:linear-gradient(#071021,var(--bg));color:#e6eef6;
+  height:100vh;
+}
+.calculator{
+  width:100%;max-width:420px;border-radius:16px;padding:20px;
+  background:var(--glass);box-shadow:0 8px 30px rgba(0,0,0,0.4);
+  border:1px solid rgba(255,255,255,0.05);
+}
+.header{display:flex;justify-content:space-between;margin-bottom:10px}
+.brand{font-weight:700}
+.accent{color:var(--accent)}
+.small{color:var(--muted);font-size:14px}
+.screen{
+  background:var(--panel);padding:16px;border-radius:12px;
+  min-height:90px;display:flex;flex-direction:column;align-items:flex-end;
+  gap:6px;margin-bottom:14px;
+}
+.expr{color:var(--muted);font-size:14px}
+.result{font-size:28px;font-weight:600; min-height:34px}
+.keys{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:10px;
+}
+button.key{
+  padding:16px;border-radius:10px;font-size:18px;border:none;
+  background:var(--glass);color:var(--muted);cursor:pointer;
+  transition:transform 0.12s ease, box-shadow 0.18s ease, background-color 0.12s;
+  position:relative;
+  overflow:visible;
+}
+button.key:active{transform:translateY(1px)}
+.op{color:var(--accent);font-weight:600}
+.func{color:#ffd2a8}
+.equal{
+  grid-column:span 2;background:var(--accent);
+  color:#052023;font-weight:700;
+}
+
+/* Strong full-button glow on hover:
+   - an outer blur glow (box-shadow with spread),
+   - small lift (translateY)
+   - subtle inner sheen (background gradient)
+*/
+button.key:hover{
+  transform: translateY(-3px);
+  /* outer glow */
+  box-shadow:
+    0 0 28px 6px rgba(6,182,212,0.08),  /* wide soft halo */
+    0 10px 24px rgba(2,6,23,0.45);      /* depth shadow */
+  background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+  /* make text more visible while hovering */
+  color: #f8fbff;
+}
+
+/* Stronger glow for operator and equal */
+button.op:hover{
+  box-shadow:
+    0 0 36px 8px rgba(6,182,212,0.14),
+    0 12px 30px rgba(2,6,23,0.46);
+}
+button.equal:hover{
+  box-shadow:
+    0 0 42px 10px rgba(6,182,212,0.18),
+    0 14px 34px rgba(2,6,23,0.5);
+}
+
+/* keep focus visible for keyboard users */
+button.key:focus{
+  outline: none;
+  box-shadow:
+    0 0 28px 6px rgba(6,182,212,0.10),
+    0 6px 18px rgba(2,6,23,0.4);
+}
+
+/* make sure hover effect appears across full button area */
+button.key > * { pointer-events: none; } /* child elements won't block hover */
+
+@media (max-width:420px){
+  .calculator{padding:14px}
+  .screen{min-height:78px}
+  button.key{padding:12px;font-size:16px}
+  .result{font-size:22px}
+}
